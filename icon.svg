@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <radialGradient id="g" cx="35%" cy="25%" r="70%">
+      <stop offset="0%" stop-color="rgba(232,177,106,0.4)"/>
+      <stop offset="100%" stop-color="rgba(232,177,106,0)"/>
+    </radialGradient>
+    <clipPath id="c">
+      <rect width="512" height="512" rx="110"/>
+    </clipPath>
+  </defs>
+  <rect width="512" height="512" rx="110" fill="#0B0B0D"/>
+  <rect width="512" height="512" rx="110" fill="url(#g)"/>
+  <g clip-path="url(#c)">
+    <!-- Amber spark lines (habit streak visual) -->
+    <rect x="72" y="340" width="12" height="60" rx="6" fill="#E8B16A" opacity="0.35"/>
+    <rect x="94" y="310" width="12" height="90" rx="6" fill="#E8B16A" opacity="0.45"/>
+    <rect x="116" y="280" width="12" height="120" rx="6" fill="#E8B16A" opacity="0.55"/>
+    <rect x="138" y="250" width="12" height="150" rx="6" fill="#E8B16A" opacity="0.65"/>
+    <rect x="160" y="220" width="12" height="180" rx="6" fill="#E8B16A" opacity="0.75"/>
+    <rect x="182" y="200" width="12" height="200" rx="6" fill="#E8B16A" opacity="0.85"/>
+    <rect x="204" y="180" width="12" height="220" rx="6" fill="#E8B16A" opacity="0.90"/>
+    <!-- M letterform -->
+    <path d="M246 150 L246 362 L280 362 L280 230 L316 295 L352 230 L352 362 L386 362 L386 150 L352 150 L316 215 L280 150 Z" fill="#E8B16A"/>
+  </g>
+</svg>

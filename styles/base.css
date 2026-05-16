@@ -1,0 +1,268 @@
+/* ═══════════════════════════════════════════════════
+   BASE.CSS — сброс, переменные тем, типографика
+   ═══════════════════════════════════════════════════ */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html {
+  /* Фон на всём viewport — убирает белые полосы за safe-area на iPhone */
+  background: #0B0B0D;
+  width: 100%;
+  max-width: 100vw;
+  min-height: 100vh;
+  min-height: 100dvh;
+  overflow-x: hidden;
+  -webkit-text-size-adjust: 100%;
+}
+html[data-theme="light"] {
+  background: #F0EDE6;
+}
+
+body {
+  background: #0B0B0D;
+  width: 100%;
+  max-width: 100vw;
+  min-height: 100vh;
+  min-height: 100dvh;
+  overflow: hidden;
+  overflow-x: hidden;
+  font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+}
+html[data-theme="light"] body {
+  background: #F0EDE6;
+}
+
+/* ── Переменные тёмной темы (по умолчанию) ── */
+:root {
+  /* Фоны */
+  --bg:           #0B0B0D;
+  --mesh-1:       rgba(232,177,106,0.55);
+  --mesh-2:       rgba(196,90,150,0.42);
+  --mesh-3:       rgba(76,120,200,0.40);
+  --mesh-4:       rgba(232,140,90,0.45);
+  --overlay-dim:  linear-gradient(180deg,
+                    rgba(11,11,13,0.30),
+                    rgba(11,11,13,0.50) 60%,
+                    rgba(11,11,13,0.62));
+
+  /* Стекло */
+  --glass-fill:    rgba(40,40,46,0.46);
+  --glass-fill-hi: rgba(48,48,56,0.66);
+  --glass-border:  rgba(255,255,255,0.10);
+  --glass-shine:   inset 0 1px 0 rgba(255,255,255,0.16),
+                   inset 0 -1px 0 rgba(0,0,0,0.25);
+
+  /* Текст */
+  --text:     #F5F4F0;
+  --muted:    rgba(245,244,240,0.66);
+  --dim:      rgba(245,244,240,0.42);
+  --dim2:     rgba(255,255,255,0.10);
+
+  /* Акцент */
+  --accent:    #E8B16A;
+  --on-accent: #1A130A;
+
+  /* Границы / иконки */
+  --border:    rgba(255,255,255,0.08);
+  --border2:   rgba(255,255,255,0.22);
+  --icon-bg:   rgba(255,255,255,0.06);
+
+  /* Радиусы */
+  --r-sm: 10px;
+  --r-md: 14px;
+  --r-lg: 18px;
+  --r-xl: 22px;
+  --r-2xl: 26px;
+  --r-pill: 9999px;
+
+  /* Шрифты */
+  --font-num: ui-monospace, 'SF Mono', 'Menlo', monospace;
+
+  /* Safe-area */
+  --sat: env(safe-area-inset-top, 0px);
+  --sab: env(safe-area-inset-bottom, 0px);
+  --sal: env(safe-area-inset-left, 0px);
+  --sar: env(safe-area-inset-right, 0px);
+}
+
+/* ── Светлая тема ── */
+[data-theme="light"] {
+  --bg:           #F0EDE6;
+  --mesh-1:       rgba(232,177,106,0.55);
+  --mesh-2:       rgba(220,130,180,0.45);
+  --mesh-3:       rgba(120,170,230,0.45);
+  --mesh-4:       rgba(245,180,140,0.55);
+  --overlay-dim:  linear-gradient(180deg,
+                    rgba(255,255,255,0.15),
+                    rgba(255,255,255,0.22));
+
+  --glass-fill:    rgba(255,255,255,0.55);
+  --glass-fill-hi: rgba(255,255,255,0.72);
+  --glass-border:  rgba(255,255,255,0.85);
+  --glass-shine:   inset 0 1px 0 rgba(255,255,255,0.85),
+                   inset 0 -1px 0 rgba(0,0,0,0.05);
+
+  --text:     #16140F;
+  --muted:    rgba(22,20,15,0.66);
+  --dim:      rgba(22,20,15,0.40);
+  --dim2:     rgba(0,0,0,0.08);
+
+  --accent:    #B97A2D;
+  --on-accent: #FFF7EC;
+
+  --border:    rgba(0,0,0,0.06);
+  --border2:   rgba(0,0,0,0.20);
+  --icon-bg:   rgba(255,255,255,0.50);
+}
+
+/* ── Корневой контейнер ── */
+#app {
+  position: fixed;
+  inset: 0;
+  /* Явные размеры — гарантируют покрытие на всех iPhone включая 15 Pro Max */
+  width: 100%;
+  width: 100vw;
+  height: 100%;
+  height: 100vh;
+  min-height: 100dvh;
+  overflow: hidden;
+  background: var(--bg);
+}
+
+#bg-mesh {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background:
+    radial-gradient(60% 50% at 15%  8%, var(--mesh-1), transparent 70%),
+    radial-gradient(50% 40% at 95% 25%, var(--mesh-2), transparent 70%),
+    radial-gradient(55% 45% at  0% 78%, var(--mesh-3), transparent 70%),
+    radial-gradient(55% 50% at 105% 95%, var(--mesh-4), transparent 70%),
+    var(--bg);
+  transition: background 400ms ease;
+}
+
+#bg-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: var(--overlay-dim);
+}
+
+/* ── Зона контента ── */
+#screen-wrap {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  z-index: 2;
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-y: contain;
+  /* Верх: под Dynamic Island / нотч, низ: под tab bar + home indicator */
+  padding-top:    max(56px, calc(var(--sat) + 8px));
+  padding-bottom: calc(130px + var(--sab));
+  /* Landscape: боковые safe-area (iPhone с вырезом повёрнутый) */
+  padding-left:  max(16px, calc(var(--sal) + 16px));
+  padding-right: max(16px, calc(var(--sar) + 16px));
+}
+
+/* Tab bar wrapper */
+#tab-bar-wrap {
+  position: fixed;
+  left:   max(16px, calc(var(--sal) + 16px));
+  right:  max(16px, calc(var(--sar) + 16px));
+  bottom: max(22px, calc(var(--sab) + 10px));
+  z-index: 50;
+}
+
+/* Оверлеи (библиотека, таймер отдыха) */
+#overlay-wrap {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  z-index: 100;
+  pointer-events: none;
+}
+#overlay-wrap:not(:empty) {
+  pointer-events: auto;
+}
+
+/* Toast */
+#toast-wrap {
+  position: fixed;
+  top:   max(64px, calc(var(--sat) + 14px));
+  left:  max(16px, calc(var(--sal) + 16px));
+  right: max(16px, calc(var(--sar) + 16px));
+  z-index: 200;
+  pointer-events: none;
+}
+
+/* ── Анимации ── */
+@keyframes toast-in {
+  from { opacity: 0; transform: translateY(-14px) scale(0.95); }
+  to   { opacity: 1; transform: translateY(0)    scale(1);    }
+}
+
+@keyframes mo-pulse {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.35; }
+}
+
+@keyframes mo-fade-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0);   }
+}
+
+@keyframes rest-done-pulse {
+  0%, 100% { box-shadow: 0 0 0 0   color-mix(in oklch, var(--accent) 40%, transparent); }
+  50%       { box-shadow: 0 0 0 14px color-mix(in oklch, var(--accent) 0%,  transparent); }
+}
+
+/* ── Утилиты ── */
+.screen-anim {
+  animation: mo-fade-in 240ms cubic-bezier(.2,.7,.2,1) both;
+}
+
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { scrollbar-width: none; }
+
+.tabular { font-variant-numeric: tabular-nums; }
+
+/* Инпуты: предотвращаем zoom на iOS (font-size < 16px триггерит zoom) */
+input, textarea, select {
+  font-family: inherit;
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  background: transparent;
+  color: var(--text);
+  border: none;
+  outline: none;
+}
+
+button {
+  font-family: inherit;
+  background: none;
+  border: none;
+  cursor: pointer;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Активное состояние кнопок (haptic feedback visual) */
+button:active { opacity: 0.75; }
+.no-active:active { opacity: 1; }
